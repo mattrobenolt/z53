@@ -69,7 +69,10 @@
             package = build.package;
             portable = build.portable;
             modules = import ./nix/tests/modules.nix { inherit inputs self pkgs; };
-            style = import ./nix/tests/style.nix { inherit pkgs; };
+            style = import ./nix/tests/style.nix {
+              inherit pkgs;
+              inherit (toolchain) zig ziglint;
+            };
           };
           devShells.default = pkgs.mkShell {
             packages =

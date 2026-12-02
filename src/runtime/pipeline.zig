@@ -243,8 +243,10 @@ pub const Pipeline = struct {
     ) wire.Error!?resolver.Answer {
         const encoder = &self.cache_workspace.rewrite.encoder;
         // A query with no matching zone answers REFUSED, including special names.
-        const index = selected orelse
-            return try self.failure(request, &self.intermediate, .refused);
+        const index = selected orelse {
+            const refused = try self.failure(request, &self.intermediate, .refused);
+            return refused;
+        };
         if (try resolver.beforeCache(request, encoder, &self.intermediate)) |hit| return hit;
         const zone = &self.zones.items[index];
         if (try zone.cache.lookup(

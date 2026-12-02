@@ -1,5 +1,9 @@
 # SPEC §9.5: both Zig lint entry points and both formatters are gates.
-{ pkgs }:
+{
+  pkgs,
+  zig,
+  ziglint,
+}:
 let
   source = pkgs.lib.fileset.toSource {
     root = ../..;
@@ -18,8 +22,8 @@ in
 pkgs.runCommand "z53-style-checks"
   {
     nativeBuildInputs = [
-      pkgs.zig_0_17
-      pkgs.ziglint
+      zig
+      ziglint
       pkgs.nixfmt
       pkgs.just
     ];
