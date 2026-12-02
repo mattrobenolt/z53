@@ -39,6 +39,9 @@ pub fn build(b: *std.Build) void {
         }),
     };
     const executable = b.addExecutable(executable_options);
+    // Emit an rpath for each library search path. Zig stops doing this once a
+    // target is named explicitly, which a Nix build must do.
+    executable.each_lib_rpath = true;
     b.installArtifact(executable);
     const run = b.addRunArtifact(executable);
     run.addPassthruArgs();

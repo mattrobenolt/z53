@@ -49,12 +49,14 @@
             inherit system;
             overlays = [ baskingspot.overlays.default ];
           };
-          # The shell's toolchain comes from the floor in build.zig.zon. The
-          # package build stays on nixpkgs' Zig: the official binary cannot
-          # detect the host libc in a sandbox, so it links musl instead of the
-          # stdenv's glibc. See baskingspot/nix, "A limit worth knowing".
+          # One declaration for the shell and the package: the floor in
+          # build.zig.zon picks the release line, and the newest patch in it
+          # is the compiler.
           toolchain = pkgs.zig-bin.fromBuildZon ./build.zig.zon;
-          build = import ./nix/package.nix { inherit pkgs; };
+          build = import ./nix/package.nix {
+            inherit pkgs;
+            zig = toolchain.zig;
+          };
         in
         {
           packages.z53 = build.package;

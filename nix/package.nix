@@ -1,5 +1,5 @@
 # SPEC §8.1 and §9.5: sandbox builds fetch only the manifest-pinned dependencies.
-{ pkgs }:
+{ pkgs, zig }:
 let
   inherit (pkgs) lib;
   source = lib.fileset.toSource {
@@ -24,14 +24,13 @@ let
     src = source;
     strictDeps = true;
     nativeBuildInputs = [
-      pkgs.zig_0_17.hook
+      zig
       pkgs.pkg-config
     ];
     buildInputs = [ pkgs.openssl ];
-    dontSetZigDefaultFlags = true;
+    # The toolchain's setup hook supplies the target, the interpreter, the CPU
+    # baseline, and ReleaseSafe. This is the one flag it cannot know.
     zigBuildFlags = [
-      "-Doptimize=ReleaseSafe"
-      "-Dcpu=baseline"
       "--system"
       "${dependencies}"
     ];
