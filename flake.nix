@@ -6,8 +6,10 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mattware = {
-      url = "github:mattrobenolt/nixpkgs";
+    # The Zig toolchain, selected by build.zig.zon: the compiler, zls,
+    # ziglint, and zigdoc.
+    baskingspot = {
+      url = "github:baskingspot/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zon2nix = {
@@ -20,7 +22,7 @@
     inputs@{
       flake-parts,
       nixpkgs,
-      mattware,
+      baskingspot,
       self,
       ...
     }:
@@ -45,8 +47,13 @@
         let
           pkgs = import nixpkgs {
             inherit system;
-            overlays = [ mattware.overlays.default ];
+            overlays = [ baskingspot.overlays.default ];
           };
+          # The shell's toolchain comes from the floor in build.zig.zon. The
+          # package build stays on nixpkgs' Zig: the official binary cannot
+          # detect the host libc in a sandbox, so it links musl instead of the
+          # stdenv's glibc. See baskingspot/nix, "A limit worth knowing".
+          toolchain = pkgs.zig-bin.fromBuildZon ./build.zig.zon;
           build = import ./nix/package.nix { inherit pkgs; };
         in
         {
@@ -66,10 +73,7 @@
             packages =
               with pkgs;
               [
-                zig_0_17
-                zls_0_17
-                ziglint
-                zigdoc
+                toolchain.complete
                 openssl
                 pkg-config
                 just
