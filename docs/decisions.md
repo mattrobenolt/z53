@@ -17,13 +17,8 @@ tls provides a Sans-I/O TLS engine. The runtime owns socket operations and retai
 testingx is a lazy, test-only dependency for the test runner and the benchmark harness.
 Trial benchmarks calibrate each case to a 100 ms budget, and smoke runs eight fixed iterations.
 stdx supplies the fixed-capacity buffer, the size-class packet pool, the host:port split, the RFC 3339 formatter, and the big-endian wire reader and writer.
-The direct stdx pin is ahead of the one tls pins because those modules landed after the tls pin.
-The build therefore carries two stdx modules until tls bumps.
+The direct stdx pin matches the release tls pins, so both resolve to one package.
 The scratch bitset is `stdx.bit_set.Scratch`.
-`wordIsSet` is inline in stdx `585c76b`, but the public methods still do not inline at z53's call sites.
-The positive lookup path is 4% to 7% slower; the cache geomean is within 0.2% because sparse misses improve ([capture](benchmarks/2026-10-19-stdx-bitset.txt)).
-Marking `isSet`, `set`, and `clear` inline recovers the difference.
-The regression is accepted until stdx inlines those methods ([stdx#16](https://github.com/baskingspot/stdx/issues/16)).
 
 Nix fetches dependency archives separately, then builds with Zig's `--system` mode without network access.
 Packages use ReleaseSafe and an explicit baseline CPU target, independent of the build host.

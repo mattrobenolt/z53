@@ -97,9 +97,11 @@ fetch:
 [doc('Refresh the tls, stdx, and testingx pins across build.zig.zon and nix/zon-deps.nix.')]
 [group('deps')]
 bump-deps:
-    tls_version=v0.4.1
-    stdx_version=v0.4.0
-    testingx_version=v0.4.0
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tls_version=v0.4.6
+    stdx_version=v0.6.0
+    testingx_version=v0.6.0
     zig fetch --save "https://baskingspot.dev/tls/$tls_version.tar.gz"
     zig fetch --save "https://baskingspot.dev/stdx/$stdx_version.tar.gz"
     zig fetch --save "https://baskingspot.dev/testingx/$testingx_version.tar.gz"

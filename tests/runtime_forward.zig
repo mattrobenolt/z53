@@ -3141,7 +3141,7 @@ const DotPeer = struct {
             .keypairs = keypairs,
             .random = .zero,
         });
-        self.handshake.setCredentials(&self.chain, self.signer.signer());
+        try self.handshake.setCredentials(&self.chain, self.signer.signer());
         self.records = .init(&self.storage);
         self.request_length = 0;
         self.flight = .empty;

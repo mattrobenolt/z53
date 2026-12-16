@@ -39,20 +39,25 @@ let
 
   # Every package, by the hash Zig knows it by, as Nix fetches it.
   packages = {
-    "stdx-0.4.0-CcWeghttDwCzAvxm24NX7RL-Wb3ZSqZoHSJDNh6aFzuK" = fetchzip {
+    "stdx-0.6.0-CcWegpsXEQBPvqhuSRRDiRjq08s5gXavvTuvoL-Bo3BE" = fetchzip {
       name = "stdx";
-      url = "https://baskingspot.dev/stdx/v0.4.0.tar.gz";
-      hash = "sha256-vNenw1GmORzLQvCc2ymD+NLlygi6KHcf6iTsBmxcksw=";
+      url = "https://baskingspot.dev/stdx/v0.6.0.tar.gz";
+      hash = "sha256-g2fXc6MrLruu6f7rZAR/NutcSQtUb0XEggvYBM4O2jk=";
     };
-    "testingx-0.4.0-ib95-2JkAwDVM639ma-akYafT4bdewLfpFaAEnLBzQXG" = fetchzip {
+    "testingx-0.5.0-ib95-9FWAwAzwy03e-h52udEnWkVzuV-gCFJTp1IQ5rV" = fetchzip {
       name = "testingx";
-      url = "https://baskingspot.dev/testingx/v0.4.0.tar.gz";
-      hash = "sha256-fDHT/Ntpng8kgBtBpr1PdX2O14HxI5pnDj19pbQYZvI=";
+      url = "https://baskingspot.dev/testingx/v0.5.0.tar.gz";
+      hash = "sha256-82kd5cG3B++bjAB0Vkc/2zyMc4Age/9BP4m5STvZ7/0=";
     };
-    "tls-0.4.1-nf2MKAeKKAAXtjhIUTb-AUO-pR7fe324iJHaphwpKhaC" = fetchzip {
+    "testingx-0.6.0-ib95-yaGAwC1_nvSTOk8ktbCgVfBtDAVTCjNKgXRxBeo" = fetchzip {
+      name = "testingx";
+      url = "https://baskingspot.dev/testingx/v0.6.0.tar.gz";
+      hash = "sha256-0X34RSA8DEtTXV9i8eSQURvzaIl0jj4xy/dPPHRY0lo=";
+    };
+    "tls-0.4.6-nf2MKL2lQgC8YdPb9L-G2pzigRSo1YRrOXzJ8Rjw3vKR" = fetchzip {
       name = "tls";
-      url = "https://baskingspot.dev/tls/v0.4.1.tar.gz";
-      hash = "sha256-UWIpMO4WF8Pkk4/PwE+fwdoAmLMUPHIAZpGjfVEW0Y0=";
+      url = "https://baskingspot.dev/tls/v0.4.6.tar.gz";
+      hash = "sha256-cvqLbFgt3wS6Hta2oY2VX9HxYEeIK3P+ydR/8qA3nvA=";
     };
   };
 
