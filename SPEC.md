@@ -14,10 +14,9 @@ TLS `server_name` supplies certificate verification and SNI, not address resolut
 
 1. Language: Zig 0.17.x. The flake pins the exact toolchain revision.
 2. Targets: aarch64-linux, x86_64-linux, aarch64-darwin. No other target.
-3. Runtime dependencies: tls and stdx, plus one libcrypto backend. The exact
-   tls revision is pinned in `build.zig.zon`.
-   The default backend is OpenSSL from nixpkgs, linked through
-   pkg-config. No other runtime dependency is allowed.
+3. Runtime dependencies: tls and stdx. The exact tls revision is pinned in
+   `build.zig.zon`. The TLS engine uses its native crypto backend, so z53
+   links no libcrypto. No other runtime dependency is allowed.
 4. Use testingx as the test and benchmark helper. Keep it lazy and test-only
    in `build.zig.zon`, following the tls pattern.
 5. I/O model: Linux builds require kernel 7.0.0 or newer and use io_uring
@@ -37,8 +36,7 @@ TLS `server_name` supplies certificate verification and SNI, not address resolut
 9. The tls API is not frozen. Bump the pin deliberately. Never bump it silently.
 10. Performance is a design goal. The steady-state query path performs zero
     heap allocations. Static buffers, pools, or an arena per query.
-    Bounded libcrypto allocations for connection setup and infrequent key
-    updates are exceptions. Established exchanges allocate nothing.
+    Established exchanges allocate nothing.
 11. Every long-lived structure is bounded and pre-sized. Nothing grows
     without a configured bound.
 
@@ -150,7 +148,7 @@ Both backends retain these fixed limits:
 - Two framed buffers of 65537 bytes per session
 - Separate TLS storage per session: 65536 reassembly bytes, 33290 record bytes, and 16645 output bytes
 - 1.5 MiB for the system trust scan, including its retained bundle and allocator workspace
-- 12 MiB for forwarding storage, including TLS engines, trust storage, and backend metadata
+- 16 MiB for forwarding storage, including TLS engines, trust storage, and backend metadata
 - 40 MiB for combined fixed runtime storage, excluding the cache, hosts tables, and configuration
 
 The DNS packet arrays occupy 6291488 bytes. The separate TLS byte arrays occupy 3695072 bytes.
@@ -789,16 +787,15 @@ These values come from the CoreDNS 1.14.6 source tree:
 ### 8.1 Flake
 
 - Inputs: nixpkgs (`nixos-unstable`). Build the binary with the Zig 0.17
-  toolchain and OpenSSL, following the tls flake pattern for a Zig package
-  that links libcrypto through pkg-config.
+  toolchain and tls's native crypto backend.
   The `zon2nix` input supplies the regeneration tool for `nix/zon-deps.nix` and
   never enters the package build.
 - Outputs: `packages.z53` and `packages.default` for all three systems, plus `nixosModules.default` and `darwinModules.default`.
-- The devshell supplies Zig 0.17, just, dig, ziglint, and OpenSSL through pkg-config.
+- The devshell supplies Zig 0.17, just, dig, and ziglint.
 - Packages use ReleaseSafe and the baseline CPU target. Each installed output contains only `bin/z53`.
 - Each manifest-pinned dependency, including transitive lazy helpers, has its own fixed-output fetcher in `nix/zon-deps.nix`, generated from `build.zig.zon`.
   Normal sandbox builds use Zig's `--system` mode without network access or a local package cache.
-- Native install checks require the OpenSSL runtime path and execute CLI validation without library-path environment overrides.
+- Native install checks execute CLI validation without library-path environment overrides.
   Test private keys and verification bypasses never enter the installed package.
 - `checks` include the package, portable tests, module assertions, and source formatting/lints on each target.
   Portable tests cover TLS APIs, configuration, resolver policy, wire behavior, and the benchmark smoke.

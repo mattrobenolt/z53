@@ -23,11 +23,7 @@ let
     version = "0.0.0";
     src = source;
     strictDeps = true;
-    nativeBuildInputs = [
-      zig
-      pkgs.pkg-config
-    ];
-    buildInputs = [ pkgs.openssl ];
+    nativeBuildInputs = [ zig ];
     # The toolchain's setup hook supplies the target, the interpreter, the CPU
     # baseline, and ReleaseSafe. This is the one flag it cannot know.
     zigBuildFlags = [
@@ -35,7 +31,6 @@ let
       "${dependencies}"
     ];
     doInstallCheck = true;
-    nativeInstallCheckInputs = [ pkgs.llvmPackages.bintools ];
     installCheckPhase = ''
       runHook preInstallCheck
       test "$(find "$out" -type f)" = "$out/bin/z53"
@@ -45,19 +40,6 @@ let
       test ! -s stdout
       printf 'z53: usage: z53 [-c path]\n' >expected
       cmp expected stderr
-      ${
-        if pkgs.stdenv.hostPlatform.isLinux then
-          ''
-            llvm-readelf -d "$out/bin/z53" >linkage
-            grep -F 'libcrypto.so.3' linkage
-            grep -F '${lib.getLib pkgs.openssl}/lib' linkage
-          ''
-        else
-          ''
-            llvm-objdump --macho --dylibs-used "$out/bin/z53" >linkage
-            grep -F '${lib.getLib pkgs.openssl}/lib/libcrypto' linkage
-          ''
-      }
       runHook postInstallCheck
     '';
     meta = {
@@ -79,7 +61,6 @@ in
     pname = "z53-portable-checks";
     nativeBuildInputs = [
       pkgs.zig_0_17.hook
-      pkgs.pkg-config
       pkgs.python3
       pkgs.unixtools.ps
     ];

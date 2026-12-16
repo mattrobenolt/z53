@@ -9,23 +9,16 @@ const wire = @import("src/build/wire.zig");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    // SPEC §1.3: tls uses its native crypto backend, with no libcrypto dependency.
     const tls = b.dependency("tls", .{
         .target = target,
         .optimize = optimize,
+        .crypto = .native,
     }).module("tls");
     const stdx = b.dependency("stdx", .{
         .target = target,
         .optimize = optimize,
     }).module("stdx");
-    // Zig keeps the first library entry, so update it rather than append a duplicate.
-    for (tls.link_objects.items) |*object| {
-        switch (object.*) {
-            .system_lib => |*library| {
-                if (std.mem.eql(u8, library.name, "crypto")) library.use_pkg_config = .force;
-            },
-            else => {},
-        }
-    }
     const executable_options: std.Build.ExecutableOptions = .{
         .name = "z53",
         .root_module = b.createModule(.{

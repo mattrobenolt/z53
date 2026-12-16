@@ -24,7 +24,7 @@ pub const transactions_max = 32;
 pub const sessions_max = 32;
 pub const endpoints_max = config.zones_max * config.upstreams_max;
 pub const probes_max = 2;
-pub const storage_bytes_max = 12 * 1024 * 1024;
+pub const storage_bytes_max = 16 * 1024 * 1024;
 
 const ProbeEndpoints = buffer.Array(u16, endpoints_max);
 

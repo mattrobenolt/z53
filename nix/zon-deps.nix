@@ -39,10 +39,27 @@ let
 
   # Every package, by the hash Zig knows it by, as Nix fetches it.
   packages = {
-    "stdx-0.6.0-CcWegpsXEQBPvqhuSRRDiRjq08s5gXavvTuvoL-Bo3BE" = fetchzip {
+    "arch-0.0.0-cFqf7AliAQDG20l0ImHJzJLjBU13voPovU3JomuhRJSF" = fetchZigGit {
+      name = "arch";
+      url = "https://github.com/baskingspot/arch";
+      rev = "343befac11aeac17a91688a997fdc545fdaf9e97";
+      hash = "sha256-nV7xxE1nTFoXhs+ywWfSAmdlIkifTwdDqQefky/jskI=";
+    };
+    "cli-0.4.0-nGM5m7AQAQCI1x9m-vfTPk0vwfkSxK2Es2NdViVU0wFS" = fetchzip {
+      name = "cli";
+      url = "https://baskingspot.dev/cli/v0.4.0.tar.gz";
+      hash = "sha256-Jeqkjx4W0eLDTiEx/mKn556R0HjJZK/TG9VRuj+63yU=";
+    };
+    "crypto-0.0.0-9YYe0uLxegBCyywcRgsHmrugQZCLEStgj0NjQkRiLLof" = fetchZigGit {
+      name = "crypto";
+      url = "https://github.com/baskingspot/crypto";
+      rev = "1724beca5db455c450d7254ee4fd448f1d2f9acb";
+      hash = "sha256-TAR7/wH9Pq9ejPzvNKGW8oYA2BWL0VFxMzeWwtwHMZM=";
+    };
+    "stdx-0.9.0-CcWegtThFwARvox8LunoU1ss7b8GUI_gb_ci1qrwTxyJ" = fetchzip {
       name = "stdx";
-      url = "https://baskingspot.dev/stdx/v0.6.0.tar.gz";
-      hash = "sha256-g2fXc6MrLruu6f7rZAR/NutcSQtUb0XEggvYBM4O2jk=";
+      url = "https://baskingspot.dev/stdx/v0.9.0.tar.gz";
+      hash = "sha256-VczvjKDTPzuxkBRaOZxy/gNRoBXANvet18fiMpefMVQ=";
     };
     "testingx-0.5.0-ib95-9FWAwAzwy03e-h52udEnWkVzuV-gCFJTp1IQ5rV" = fetchzip {
       name = "testingx";
@@ -54,10 +71,10 @@ let
       url = "https://baskingspot.dev/testingx/v0.6.0.tar.gz";
       hash = "sha256-0X34RSA8DEtTXV9i8eSQURvzaIl0jj4xy/dPPHRY0lo=";
     };
-    "tls-0.4.6-nf2MKL2lQgC8YdPb9L-G2pzigRSo1YRrOXzJ8Rjw3vKR" = fetchzip {
+    "tls-0.9.0-nf2MKDpSNQC7-pcDgLDQNVgtv53KKXv2O271xtO_FAmw" = fetchzip {
       name = "tls";
-      url = "https://baskingspot.dev/tls/v0.4.6.tar.gz";
-      hash = "sha256-cvqLbFgt3wS6Hta2oY2VX9HxYEeIK3P+ydR/8qA3nvA=";
+      url = "https://baskingspot.dev/tls/v0.9.0.tar.gz";
+      hash = "sha256-opxpL9XGQ0o6zLM6Fu4GZkugrD6q5oPLJwbuBmp/bRY=";
     };
   };
 

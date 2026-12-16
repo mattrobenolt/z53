@@ -5,13 +5,13 @@ This document explains the implementation choices behind that contract.
 
 ## Dependencies and build
 
-The runtime uses Zig 0.17 and tls with OpenSSL through pkg-config.
+The runtime uses Zig 0.17 and tls with its native crypto backend.
+The native backend links no libcrypto and needs no pkg-config probe.
 Dependency revisions are pinned in `build.zig.zon` and `flake.lock`.
 Sandbox builds fetch every pinned dependency through a fixed-output fetcher in `nix/zon-deps.nix`, generated from `build.zig.zon` by zon2nix.
 `just bump-deps` refreshes the tls, stdx, and testingx pins from main and regenerates that file.
 Fixed-output derivations dedupe by output hash, so a stale fetcher substitutes the cached old closure.
 Regenerate `nix/zon-deps.nix` whenever a Zig dependency pin changes.
-The libcrypto declaration forces pkg-config rather than a system-library fallback.
 
 tls provides a Sans-I/O TLS engine. The runtime owns socket operations and retains the engine's buffers between completions.
 testingx is a lazy, test-only dependency for the test runner and the benchmark harness.
@@ -206,7 +206,6 @@ It never triggers an eviction loop across unrelated entries.
 Each enabled cache makes five startup allocations. Later cache operations make no general allocator calls.
 Columns and indexes have a combined bound of 384 bytes per configured slot.
 Packet backing has its own configured budget. General allocator bookkeeping remains outside these totals.
-The runtime's libcrypto allocation exceptions remain separate.
 
 ### Publication and client fields
 
@@ -346,7 +345,7 @@ TLS takes precedence over `force_tcp` and client transport. Certificate rejectio
 TLS output is acknowledged only after complete socket transmission, including Finished and KeyUpdate responses.
 Post-handshake tickets are discarded. KeyUpdate uses the established engine.
 Session storage remains alive through completion retirement on Linux or `EV_DELETE` on macOS.
-Bounded libcrypto allocations for setup and infrequent key updates are the exceptions to the steady-state allocation rule.
+The TLS engine uses fixed caller-owned buffers, and its native crypto backend allocates nothing.
 
 When every member of a zone is down, client queries attempt the sequence in order. CoreDNS 1.14.6 treats a fully down upstream set as a broken health signal and connects anyway. z53 used to answer exhausted SERVFAIL instead. That choice permanently disabled single-upstream zones behind upstreams that never answer the root-NS probe, such as Tailscale MagicDNS with `accept-dns` off (issue #8). An admitted response still restores health, so the first successful exchange recovers the zone. The all-down attempt follows the sequential policy, not CoreDNS's random reselection.
 

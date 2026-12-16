@@ -3109,6 +3109,7 @@ const DotPeer = struct {
     descriptor: ?system.fd_t = null,
     handshake: tls.ServerHandshake,
     signer: tls.signature.PrivateKey,
+    credentials: tls.ServerHandshake.Credentials,
     chain: [1][]const u8 = .{@embedFile("fixtures/dot-ca.der")},
     records: tls.RecordBuffer,
     storage: [33290]u8,
@@ -3127,6 +3128,7 @@ const DotPeer = struct {
         self.answer_count = 1;
         self.chain = .{@embedFile("fixtures/dot-ca.der")};
         self.signer = try .fromPem(.ecdsa_secp256r1_sha256, @embedFile("fixtures/dot-key.pem"));
+        self.credentials = try .init(.init(&self.chain), self.signer.signer());
         try self.reset();
     }
 
@@ -3137,11 +3139,10 @@ const DotPeer = struct {
         defer p256.secureZero();
         var keypairs: tls.ServerHandshake.KeyPairs = .initWithP256(x25519, p256);
         defer keypairs.secureZero();
-        self.handshake = .init(.{}, .{
+        self.handshake = .init(.{ .credentials = .{ .single = self.credentials } }, .{
             .keypairs = keypairs,
             .random = .zero,
         });
-        try self.handshake.setCredentials(&self.chain, self.signer.signer());
         self.records = .init(&self.storage);
         self.request_length = 0;
         self.flight = .empty;

@@ -99,8 +99,8 @@ fetch:
 bump-deps:
     #!/usr/bin/env bash
     set -euo pipefail
-    tls_version=v0.4.6
-    stdx_version=v0.6.0
+    tls_version=v0.9.0
+    stdx_version=v0.9.0
     testingx_version=v0.6.0
     zig fetch --save "https://baskingspot.dev/tls/$tls_version.tar.gz"
     zig fetch --save "https://baskingspot.dev/stdx/$stdx_version.tar.gz"

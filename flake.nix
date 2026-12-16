@@ -79,8 +79,6 @@
               with pkgs;
               [
                 toolchain.complete
-                openssl
-                pkg-config
                 just
                 dig
                 nixfmt

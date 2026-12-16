@@ -35,7 +35,7 @@ test "TLS client starts with verified policy and caller owned buffers" {
     const hello = try handshake.start(&output);
     try testing.expectEqual(@as(u8, 22), hello[0]);
     try testing.expect(std.mem.find(u8, hello, "one.one.one.one") != null);
-    const parsed = try tls.client_hello.parse(hello[5..]);
+    const parsed = try tls.client_hello.parse(hello[5..], .{});
     try testing.expect(parsed.public_key != null);
     try testing.expect(parsed.public_key_p256 != null);
     try testing.expectEqual(@as(usize, 1), parsed.hybrid_key_shares.len);

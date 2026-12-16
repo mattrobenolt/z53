@@ -2,7 +2,7 @@
 
 z53 is a loopback DNS caching forwarder in Zig 0.17.
 It uses io_uring on Linux, kqueue on macOS, and tls for DNS-over-TLS.
-Runtime dependencies are tls and stdx, plus one libcrypto backend, with OpenSSL as the default.
+Runtime dependencies are tls and stdx. The TLS engine uses its native crypto backend, with no libcrypto dependency.
 The supported targets are aarch64-linux, x86_64-linux, and aarch64-darwin.
 
 ## Scope and specification
@@ -121,7 +121,6 @@ Use preallocated storage for query work:
 
 Preallocate cache storage at startup.
 Keep hosts-load allocations bounded.
-Allow libcrypto allocations only for connection setup and infrequent key updates.
 Keep established exchanges allocation-free.
 
 Account for layout, padding, and alignment in long-lived structures.
