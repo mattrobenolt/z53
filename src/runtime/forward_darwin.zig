@@ -1,4 +1,5 @@
 //! One-shot readiness and a nearest-deadline nanosecond timer own upstream sockets.
+
 const std = @import("std");
 const system = std.c;
 const posix = std.posix;
@@ -8,6 +9,7 @@ const runtime = @import("../runtime_darwin.zig");
 const forward = @import("forward.zig");
 
 pub const operation_start = runtime.upstream_start;
+
 pub const timer_slot = operation_start + forward.sessions_max;
 
 const Operation = struct {

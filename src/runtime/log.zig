@@ -1,16 +1,18 @@
 //! Bounded completion logs. Sink failures never change DNS outcomes.
 //! The runtime queues lines and delivers them through the event loop.
+
 const std = @import("std");
 const system = std.c;
+const assert = std.debug.assert;
 const Io = std.Io;
 const IpAddress = Io.net.IpAddress;
 const mem = std.mem;
-const assert = std.debug.assert;
 
 const timex = @import("stdx").time;
+
 const resolver = @import("../resolver.zig");
-const FailureReason = @import("failure.zig").Reason;
 const wire = resolver.wire;
+const FailureReason = @import("failure.zig").Reason;
 
 const failure_reason_bytes_max = 128;
 

@@ -1,7 +1,9 @@
-const builtin = @import("builtin");
 const std = @import("std");
-const fixture = @import("../testing/wire.zig");
+const builtin = @import("builtin");
+
 const buffer = @import("stdx").buffer;
+
+const fixture = @import("../testing/wire.zig");
 const wire = @import("../wire.zig");
 
 pub const Edns = struct {

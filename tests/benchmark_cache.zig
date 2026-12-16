@@ -1,10 +1,13 @@
 //! SPEC §§1.3, 3.7, 9.4: cache scaling with identical timed production boundaries.
+
 const std = @import("std");
-const testingx = @import("testingx");
+
 const pipeline = @import("pipeline").pipeline;
-const wire = pipeline.wire;
 const resolver = pipeline.resolver;
 const config = resolver.config;
+const wire = pipeline.wire;
+const testingx = @import("testingx");
+
 const Bank = @TypeOf(@as(resolver.cache.Cache, undefined).positive);
 const Key = @TypeOf(@as(resolver.cache.Entry, undefined).key);
 const capacities = [_]u32{ 128, 1024, 10000, 100000 };

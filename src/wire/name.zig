@@ -1,9 +1,10 @@
+const std = @import("std");
 const builtin = @import("builtin");
-const wire = @import("../wire.zig");
-const fixture = @import("../testing/wire.zig");
+
 const equivalent_module = @import("../testing/equivalent.zig");
 const equivalent = equivalent_module.equivalent;
-const std = @import("std");
+const fixture = @import("../testing/wire.zig");
+const wire = @import("../wire.zig");
 
 pub const ScratchSet = @import("stdx").bit_set.Scratch;
 

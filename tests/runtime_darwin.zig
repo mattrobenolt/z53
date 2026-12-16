@@ -1,10 +1,12 @@
 const std = @import("std");
-const runtime = @import("runtime");
-const testing = std.testing;
 const system = std.c;
-const listen_port = @import("listen_port.zig");
+const testing = std.testing;
+
+const runtime = @import("runtime");
 const wire = runtime.pipeline.wire;
 const Response = runtime.Runtime.test_datagram.Response;
+
+const listen_port = @import("listen_port.zig");
 
 const Harness = struct {
     service: *runtime.Runtime,

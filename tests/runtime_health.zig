@@ -1,9 +1,11 @@
 const std = @import("std");
 const testing = std.testing;
+
 const runtime = @import("runtime");
+const forwarding = runtime.forward;
 const config = runtime.pipeline.resolver.config;
 const wire = runtime.pipeline.wire;
-const forwarding = runtime.forward;
+
 const logging = @import("runtime_log.zig");
 
 const Fixture = struct {

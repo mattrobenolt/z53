@@ -1,10 +1,11 @@
 //! Bounded, caller-owned hosts snapshots. Only replacement writes the inactive table.
-const builtin = @import("builtin");
-const test_fixture = @import("testing/resolver.zig");
+
 const std = @import("std");
 const assert = std.debug.assert;
 const Io = std.Io;
+const builtin = @import("builtin");
 
+const test_fixture = @import("testing/resolver.zig");
 const wire = @import("wire.zig");
 
 pub const source_bytes_max = 1024 * 1024;

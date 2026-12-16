@@ -1,9 +1,11 @@
-const builtin = @import("builtin");
 const std = @import("std");
+const builtin = @import("builtin");
+
+const buffer = @import("stdx").buffer;
+
 const equivalent_module = @import("../testing/equivalent.zig");
 const equivalent = equivalent_module.equivalent;
 const fixture = @import("../testing/wire.zig");
-const buffer = @import("stdx").buffer;
 const wire = @import("../wire.zig");
 const names = wire.names;
 

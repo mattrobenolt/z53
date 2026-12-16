@@ -1,10 +1,14 @@
 //! SPEC §§3.1, 3.2, 3.7, 9.4: bounded DNS baselines through the pinned helper.
+
 const std = @import("std");
-const testingx = @import("testingx");
+
 const pipeline = @import("pipeline").pipeline;
-const wire = pipeline.wire;
 const config = pipeline.resolver.config;
+const wire = pipeline.wire;
+const testingx = @import("testingx");
+
 const scaling = @import("benchmark_cache.zig");
+
 const Mode = enum { smoke, baseline, wire, route, index, cache, churn, profile, layout };
 const cases = [_]testingx.Spec{
     .{ .name = "WireDecodeAResponse", .func = decode },

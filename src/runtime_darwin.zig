@@ -1,20 +1,22 @@
 //! Single event-thread macOS runtime. All socket calls are nonblocking beneath kqueue.
+
 const std = @import("std");
 const system = std.c;
-const Allocator = std.mem.Allocator;
-const Io = std.Io;
 const assert = std.debug.assert;
+const Io = std.Io;
+const Allocator = std.mem.Allocator;
 const builtin = @import("builtin");
 
-pub const address = @import("runtime/address_darwin.zig");
-pub const forwarding = @import("runtime/forward.zig");
 const upstream = @import("runtime/forward_darwin.zig");
-pub const proctor = @import("runtime/kqueue.zig");
 const log = @import("runtime/log.zig");
 const pipeline = @import("runtime/pipeline.zig");
 const config = pipeline.resolver.config;
 const tcp = @import("runtime/tcp.zig");
 const datagram = @import("runtime/udp_darwin.zig");
+
+pub const address = @import("runtime/address_darwin.zig");
+pub const forwarding = @import("runtime/forward.zig");
+pub const proctor = @import("runtime/kqueue.zig");
 
 const timer_slot = 2 * config.listeners_max;
 const client_start = timer_slot + 1;

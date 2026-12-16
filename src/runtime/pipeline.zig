@@ -1,15 +1,17 @@
 //! Synchronous admission and continuation. No packet view survives asynchronous work.
+
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 const builtin = @import("builtin");
 
-pub const resolver = @import("../resolver.zig");
-pub const wire = resolver.wire;
+const cache = resolver.cache;
 const config = resolver.config;
 const hosts = resolver.hosts;
-const cache = resolver.cache;
 const runtime = @import("../runtime.zig");
 const udp = @import("udp.zig");
+
+pub const resolver = @import("../resolver.zig");
+pub const wire = resolver.wire;
 
 pub const Transport = union(enum) {
     udp: udp.Family,

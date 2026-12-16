@@ -1,11 +1,14 @@
 //! Bounded DNS views. Input storage must remain immutable while a Packet lives.
+
 const std = @import("std");
 const builtin = @import("builtin");
+
 const RapidHash = @import("stdx").hash.RapidHash;
 const wirex = @import("stdx").wire;
 
 const equivalent_module = @import("testing/equivalent.zig");
 const fixture = @import("testing/wire.zig");
+
 pub const Encoder = @import("wire/encoder.zig").Encoder;
 pub const names = @import("wire/name.zig");
 pub const Name = names.Name;

@@ -1,9 +1,10 @@
 //! Read exactly one frame before each response. Coalesced queries remain in the socket.
-const builtin = @import("builtin");
-const runtime = @import("../runtime.zig");
+
 const std = @import("std");
 const assert = std.debug.assert;
+const builtin = @import("builtin");
 
+const runtime = @import("../runtime.zig");
 const wire = @import("../wire.zig");
 const log = @import("log.zig");
 

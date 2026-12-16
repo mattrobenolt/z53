@@ -1,19 +1,22 @@
 //! io_uring setup, submission, and checked teardown for the Linux runtime. Requires Linux 7.0.0.
+
 const std = @import("std");
-pub const linux = std.os.linux;
-const Ring = linux.IoUring;
 const assert = std.debug.assert;
-const posix = std.posix;
 const print = std.debug.print;
 const page_size_max = std.heap.page_size_max;
 const page_size_min = std.heap.page_size_min;
 const alignForward = std.mem.alignForward;
+const Ring = linux.IoUring;
+const posix = std.posix;
 const builtin = @import("builtin");
 
-const wire = @import("../wire.zig");
 const config = @import("../config.zig");
-const tcp = @import("tcp.zig");
+const wire = @import("../wire.zig");
 const ownership = @import("ownership.zig");
+const tcp = @import("tcp.zig");
+
+pub const linux = std.os.linux;
+
 pub const Ownership = ownership.Ownership;
 
 pub const ring_entries = 512;

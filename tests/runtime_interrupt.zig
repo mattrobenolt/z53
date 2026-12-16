@@ -1,7 +1,8 @@
 const std = @import("std");
-const runtime = @import("runtime");
-const testing = std.testing;
 const linux = std.os.linux;
+const testing = std.testing;
+
+const runtime = @import("runtime");
 
 const SignalSender = struct {
     process: linux.pid_t,

@@ -1,7 +1,7 @@
 const std = @import("std");
-const linux = std.os.linux;
 const IpAddress = std.Io.net.IpAddress;
 const mem = std.mem;
+const linux = std.os.linux;
 
 const config = @import("../config.zig");
 

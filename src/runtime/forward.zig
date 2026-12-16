@@ -1,21 +1,24 @@
 //! Bounded upstream exchanges over UDP, TCP, and DNS-over-TLS.
 //! Backends own sockets and cancellation.
+
 const std = @import("std");
+const assert = std.debug.assert;
 const Io = std.Io;
 const IpAddress = Io.net.IpAddress;
-const assert = std.debug.assert;
 const DefaultCsprng = std.Random.DefaultCsprng;
 const time = std.time;
 
 const buffer = @import("stdx").buffer;
-pub const log = @import("log.zig");
-const ownership = @import("ownership.zig");
+
 const FailureReason = @import("failure.zig").Reason;
+const ownership = @import("ownership.zig");
 const pipeline = @import("pipeline.zig");
 const config = pipeline.resolver.config;
 const wire = pipeline.wire;
-pub const tls = @import("tls.zig");
 const udp = @import("udp.zig");
+
+pub const log = @import("log.zig");
+pub const tls = @import("tls.zig");
 
 pub const transactions_max = 32;
 pub const sessions_max = 32;

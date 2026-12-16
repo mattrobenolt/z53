@@ -1,8 +1,10 @@
 //! Per-slot completion generations. A slot rearms once its target and cancellation both complete.
-const builtin = @import("builtin");
-const runtime = @import("../runtime.zig");
+
 const std = @import("std");
 const assert = std.debug.assert;
+const builtin = @import("builtin");
+
+const runtime = @import("../runtime.zig");
 
 pub const Completion = enum { more, terminal, cancellation };
 

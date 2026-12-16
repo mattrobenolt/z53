@@ -1,7 +1,7 @@
 const std = @import("std");
+const Allocator = std.mem.Allocator;
 const zig = std.zig;
 const Index = zig.Zoir.Node.Index;
-const Allocator = std.mem.Allocator;
 
 const config = @import("../config.zig");
 const names = @import("../wire/name.zig");

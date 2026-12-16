@@ -1,8 +1,9 @@
 //! One-shot readiness registrations. The kernel never borrows query buffers.
+
 const std = @import("std");
 const system = std.c;
-const posix = std.posix;
 const assert = std.debug.assert;
+const posix = std.posix;
 
 pub const Ownership = @import("ownership.zig").Ownership;
 

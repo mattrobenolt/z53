@@ -1,14 +1,16 @@
-const builtin = @import("builtin");
-const test_config = @This();
 const std = @import("std");
-const Io = std.Io;
 const assert = std.debug.assert;
+const Io = std.Io;
+const builtin = @import("builtin");
+
+const validation = @import("config/validation.zig");
+const RecordType = @import("wire.zig").RecordType;
+const names = @import("wire/name.zig");
 
 pub const Endpoint = @import("config/endpoint.zig").Endpoint;
-const validation = @import("config/validation.zig");
-const names = @import("wire/name.zig");
-const RecordType = @import("wire.zig").RecordType;
 pub const Name = names.Name;
+
+const test_config = @This();
 
 pub const dns_port: u16 = 53;
 pub const dot_port: u16 = 853;

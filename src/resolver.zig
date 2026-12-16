@@ -1,16 +1,18 @@
 //! Synchronous pipeline stages. The runtime routes first, then calls beforeCache;
 //! only its miss permits cache lookup, and only a cache miss permits afterCache.
 //! Output must not overlap the borrowed request packet or encoder workspace.
+
 const std = @import("std");
 const assert = std.debug.assert;
 const builtin = @import("builtin");
+
+const test_fixture = @import("testing/resolver.zig");
 
 pub const cache = @import("cache.zig");
 pub const config = @import("config.zig");
 pub const hosts = @import("hosts.zig");
 pub const rotation = @import("rotation.zig");
 pub const Source = rotation.Source;
-const test_fixture = @import("testing/resolver.zig");
 pub const wire = @import("wire.zig");
 
 pub const Request = struct {

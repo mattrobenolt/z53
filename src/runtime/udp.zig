@@ -1,9 +1,9 @@
-const builtin = @import("builtin");
-const runtime = @import("../runtime.zig");
 const std = @import("std");
-const linux = std.os.linux;
 const assert = std.debug.assert;
+const linux = std.os.linux;
+const builtin = @import("builtin");
 
+const runtime = @import("../runtime.zig");
 const wire = @import("../wire.zig");
 const log = @import("log.zig");
 

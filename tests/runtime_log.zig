@@ -1,6 +1,7 @@
 const std = @import("std");
-const runtime = @import("runtime");
 const testing = std.testing;
+
+const runtime = @import("runtime");
 const log = runtime.log;
 const wire = runtime.pipeline.wire;
 

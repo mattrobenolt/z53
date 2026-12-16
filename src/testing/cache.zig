@@ -1,10 +1,12 @@
 const std = @import("std");
-pub const testing = std.testing;
 
 const f = @import("resolver.zig");
+
+pub const testing = std.testing;
+
 pub const resolver = f.resolver;
-pub const wire = f.wire;
 pub const cache = resolver.cache;
+pub const wire = f.wire;
 
 pub const Fixture = struct {
     client: f.Fixture,

@@ -1,17 +1,19 @@
 //! Single event-thread Linux client runtime. All socket data moves through io_uring.
+
 const std = @import("std");
 const assert = std.debug.assert;
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
 
-pub const address = @import("runtime/address.zig");
-pub const forwarding = @import("runtime/forward.zig");
 const upstream = @import("runtime/forward_linux.zig");
 const log = @import("runtime/log.zig");
-pub const pipeline = @import("runtime/pipeline.zig");
 const config = pipeline.resolver.config;
-pub const proctor = @import("runtime/proctor.zig");
 const linux = proctor.linux;
+
+pub const address = @import("runtime/address.zig");
+pub const forwarding = @import("runtime/forward.zig");
+pub const pipeline = @import("runtime/pipeline.zig");
+pub const proctor = @import("runtime/proctor.zig");
 pub const tcp = @import("runtime/tcp.zig");
 pub const udp = @import("runtime/udp.zig");
 

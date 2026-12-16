@@ -1,13 +1,15 @@
 //! Fixed stdlib columns retain stable slots and intrusive LRU links.
 //! Packet ownership belongs to the cache's bounded size-class storage.
-const builtin = @import("builtin");
-const test_fixture = @import("../testing/cache.zig");
+
 const std = @import("std");
-const RapidHash = @import("stdx").hash.RapidHash;
 const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
+const builtin = @import("builtin");
+
+const RapidHash = @import("stdx").hash.RapidHash;
 
 const resolver = @import("../resolver.zig");
+const test_fixture = @import("../testing/cache.zig");
 const wire = @import("../wire.zig");
 const packets = @import("packets.zig");
 

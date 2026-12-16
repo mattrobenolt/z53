@@ -1,7 +1,8 @@
 //! Upstream exchanges through io_uring: linked operations with LINK_TIMEOUT deadlines.
+
 const std = @import("std");
-const linux = std.os.linux;
 const assert = std.debug.assert;
+const linux = std.os.linux;
 const time = std.time;
 
 const runtime = @import("../runtime_linux.zig");
@@ -9,6 +10,7 @@ const forward = @import("forward.zig");
 const retired = forward.retired;
 
 pub const operation_start = runtime.upstream_start;
+
 pub const timer_slot = operation_start + 2 * forward.sessions_max;
 pub const file_start = runtime.proctor.client_file_start + runtime.tcp.clients_max;
 

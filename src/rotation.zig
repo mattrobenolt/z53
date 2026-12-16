@@ -1,8 +1,9 @@
 //! Reorder record indices, then rewrite. The rewrite re-encodes every name in a known layout.
-const builtin = @import("builtin");
-const test_fixture = @import("testing/resolver.zig");
-const std = @import("std");
 
+const std = @import("std");
+const builtin = @import("builtin");
+
+const test_fixture = @import("testing/resolver.zig");
 const wire = @import("wire.zig");
 
 pub const Source = enum {

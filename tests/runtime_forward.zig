@@ -1,14 +1,16 @@
 const std = @import("std");
-const builtin = @import("builtin");
-const runtime = @import("runtime");
+const system = std.c;
 const testing = std.testing;
+const builtin = @import("builtin");
+
+const runtime = @import("runtime");
+const connection_tls = runtime.forward.tls;
+const config = runtime.pipeline.resolver.config;
+const wire = runtime.pipeline.wire;
 const RapidHash = @import("stdx").hash.RapidHash;
+
 const listen_port = @import("listen_port.zig");
 const logging = @import("runtime_log.zig");
-const system = std.c;
-const wire = runtime.pipeline.wire;
-const config = runtime.pipeline.resolver.config;
-const connection_tls = runtime.forward.tls;
 
 // SPEC §§3.6, 4 — TLS setup retains the exact local start failure after cleanup.
 test "TLS setup retains start failure diagnostics" {

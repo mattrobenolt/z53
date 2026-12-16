@@ -1,18 +1,20 @@
 //! One cache per routed zone. All methods are synchronous on one event thread.
 //! Output, request bytes and workspace must be disjoint. Delivery is full size, as for TCP.
 //! The stored copy keeps that form; rotation and client UDP limits apply only to the client copy.
+
 const std = @import("std");
 const assert = std.debug.assert;
 const builtin = @import("builtin");
 
-pub const packets = @import("cache/packets.zig");
 const policy = @import("cache/policy.zig");
 const store = @import("cache/store.zig");
-pub const Entry = store.Entry;
 const config = @import("config.zig");
 const resolver = @import("resolver.zig");
 const test_fixture = @import("testing/cache.zig");
 const wire = @import("wire.zig");
+
+pub const packets = @import("cache/packets.zig");
+pub const Entry = store.Entry;
 
 pub const Insertion = enum { stored, skipped, exhausted };
 

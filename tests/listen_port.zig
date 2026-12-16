@@ -13,8 +13,8 @@
 
 const std = @import("std");
 const builtin = @import("builtin");
-const runtime = @import("runtime");
 
+const runtime = @import("runtime");
 const Address = runtime.address.Address;
 
 pub const Error = error{ NoFreePort, SocketFailed, ListenFailed };

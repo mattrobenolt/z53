@@ -1,11 +1,12 @@
-const builtin = @import("builtin");
-const fixture = @import("../testing/wire.zig");
 const std = @import("std");
-const stdx = @import("stdx");
-const wirex = stdx.wire;
-const RapidHash = stdx.hash.RapidHash;
 const assert = std.debug.assert;
+const builtin = @import("builtin");
 
+const stdx = @import("stdx");
+const RapidHash = stdx.hash.RapidHash;
+const wirex = stdx.wire;
+
+const fixture = @import("../testing/wire.zig");
 const wire = @import("../wire.zig");
 const names = wire.names;
 
