@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .tls = .{
-            .url = "git+https://github.com/baskingspot/tls#de4fb15d0db37ddc1456686ea11991f8dcce8e6c",
-            .hash = "tls-0.11.0-nf2MKDOpoQCatgiNmHkGFFhvVJmTeTaTDFdSJPCMxpNy",
+            .url = "https://baskingspot.dev/tls/v0.11.0.tar.gz",
+            .hash = "tls-0.11.0-nf2MKBkiPQCR8c0qXECYjOnISsxo3Cq6yLgdjH29jRG2",
         },
         // The same stdx release tls pins, so both resolve to one package.
         .stdx = .{
