@@ -11,7 +11,7 @@ test "TLS client starts with verified policy and caller owned buffers" {
     defer std.crypto.secureZero(u8, &reassembly);
     var output: [16645]u8 = @splat(0);
     defer std.crypto.secureZero(u8, &output);
-    var x25519: tls.x25519.KeyPair = .generate();
+    var x25519: tls.x25519.KeyPair = try .generate();
     defer x25519.secureZero();
     var p256: tls.p256.KeyPair = try .generate();
     defer p256.secureZero();

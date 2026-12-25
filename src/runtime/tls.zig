@@ -43,6 +43,7 @@ pub const Connection = struct {
     handshake: ?engine.ClientHandshake = null,
     records: engine.RecordBuffer,
     reassembly: [65536]u8,
+    leaf_key_storage: [engine.ClientHandshake.leaf_key_storage_len]u8,
     record_storage: [engine.RecordBuffer.recommended_storage]u8,
     output: [engine.RecordBuffer.min_storage]u8,
     write_offset: u32 = 0,
@@ -79,6 +80,7 @@ pub const Connection = struct {
             .random = .init(entropy[64..96].*),
             .bundle = &trust.bundle,
             .reassembly = &self.reassembly,
+            .leaf_key_storage = &self.leaf_key_storage,
             .hybrid = hybrid_policy,
         };
         defer config.keypairs.secureZero();
@@ -98,6 +100,7 @@ pub const Connection = struct {
         if (self.handshake) |*handshake| handshake.deinit();
         self.handshake = null;
         std.crypto.secureZero(u8, &self.reassembly);
+        std.crypto.secureZero(u8, &self.leaf_key_storage);
         std.crypto.secureZero(u8, &self.record_storage);
         std.crypto.secureZero(u8, &self.output);
         self.* = undefined;
