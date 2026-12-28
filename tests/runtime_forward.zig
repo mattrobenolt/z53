@@ -3133,7 +3133,7 @@ const DotPeer = struct {
     }
 
     fn reset(self: *DotPeer) !void {
-        var x25519: tls.x25519.KeyPair = .generate();
+        var x25519: tls.x25519.KeyPair = try .generate();
         defer x25519.secureZero();
         var p256: tls.p256.KeyPair = try .generate();
         defer p256.secureZero();

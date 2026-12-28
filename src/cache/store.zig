@@ -13,6 +13,8 @@ const test_fixture = @import("../testing/cache.zig");
 const wire = @import("../wire.zig");
 const packets = @import("packets.zig");
 
+const SlotIndex = @import("stdx").sentinel.Optional(u32, std.math.maxInt(u32));
+
 pub const Key = struct {
     name: wire.Name,
     kind: wire.RecordType,
@@ -62,8 +64,8 @@ pub const Entry = struct {
     inserted_s: u64 = 0,
     lifetime_s: u32 = 0,
     category: enum { answer, failure } = .answer,
-    previous: ?u32 = null,
-    next: ?u32 = null,
+    previous: SlotIndex = .none,
+    next: SlotIndex = .none,
 
     pub fn age(self: *const Entry, now_s: u64) u64 {
         // The event thread supplies monotonic whole seconds, not wall-clock time.
@@ -110,8 +112,8 @@ pub const Bank = struct {
     entries: std.MultiArrayList(Entry) = .empty,
     index: std.HashMapUnmanaged(u32, void, IndexContext, 80) = .empty,
     index_removals: u32 = 0,
-    first: ?u32 = null,
-    last: ?u32 = null,
+    first: SlotIndex = .none,
+    last: SlotIndex = .none,
 
     pub fn init(self: *Bank, allocator: Allocator, capacity: u32) error{OutOfMemory}!void {
         self.* = .{};
@@ -166,7 +168,7 @@ pub const Bank = struct {
 
     pub fn slot(self: *const Bank, key: *const Key) u32 {
         if (self.find(key)) |index| return index;
-        if (self.index.count() == self.entries.len) return self.last.?;
+        if (self.index.count() == self.entries.len) return self.last.get().?;
         if (std.mem.findScalar(u64, self.entries.items(.fingerprint), 0)) |index| {
             return @intCast(index);
         }
@@ -193,24 +195,26 @@ pub const Bank = struct {
         assert(index < self.entries.len);
         const columns = self.entries.slice();
         assert(columns.items(.bytes)[index] != null);
-        columns.items(.previous)[index] = null;
+        columns.items(.previous)[index] = .none;
         columns.items(.next)[index] = self.first;
-        if (self.first) |first| columns.items(.previous)[first] = index else self.last = index;
-        self.first = index;
+        if (self.first.get()) |first| {
+            columns.items(.previous)[first] = .init(index);
+        } else self.last = .init(index);
+        self.first = .init(index);
     }
 
     fn unlink(self: *Bank, index: u32) void {
         assert(index < self.entries.len);
-        assert(self.first != null);
-        assert(self.last != null);
+        assert(self.first.get() != null);
+        assert(self.last.get() != null);
         const columns = self.entries.slice();
         assert(columns.items(.bytes)[index] != null);
         const previous = columns.items(.previous)[index];
         const next = columns.items(.next)[index];
-        if (previous) |value| {
+        if (previous.get()) |value| {
             columns.items(.next)[value] = next;
         } else self.first = next;
-        if (next) |value| {
+        if (next.get()) |value| {
             columns.items(.previous)[value] = previous;
         } else self.last = previous;
     }
@@ -325,8 +329,8 @@ const ResolverTestsCacheIndex = struct {
                 try testing.expectEqual(index, bank.find(&key).?);
             }
             bank.touch(0);
-            try testing.expectEqual(0, bank.first.?);
-            try testing.expectEqual(if (capacity == 1) @as(u32, 0) else 1, bank.last.?);
+            try testing.expectEqual(0, bank.first.get().?);
+            try testing.expectEqual(if (capacity == 1) @as(u32, 0) else 1, bank.last.get().?);
             bank.remove(&packet_storage, capacity - 1);
             try testing.expectEqual(0, bank.entries.items(.fingerprint)[capacity - 1]);
             try testing.expectEqual(null, bank.find(&key));
@@ -336,7 +340,7 @@ const ResolverTestsCacheIndex = struct {
                 .bytes = try packet_storage.copy(&.{43}),
             });
             try testing.expectEqual(capacity - 1, bank.find(&key).?);
-            try testing.expectEqual(capacity - 1, bank.first.?);
+            try testing.expectEqual(capacity - 1, bank.first.get().?);
             const owned = bank.take(capacity - 1);
             try testing.expectEqual(capacity - 1, bank.index.count());
             try testing.expectEqual(null, bank.find(&key));
@@ -404,7 +408,7 @@ const ResolverTestsCacheIndex = struct {
             allocator.fail_index = allocations;
             const reserve = (bank.index.capacity() - capacity) / 2;
             for (0..4 * bank.index.capacity()) |index| {
-                const slot = bank.last.?;
+                const slot = bank.last.get().?;
                 const owned = bank.take(slot);
                 try testing.expectEqual(capacity - 1, bank.index.count());
                 try keyInit(&key, @intCast(capacity + index));

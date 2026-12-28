@@ -5,6 +5,8 @@ const std = @import("std");
 const assert = std.debug.assert;
 const Io = std.Io;
 
+const ct = @import("stdx").ct;
+
 pub const engine = @import("tls");
 
 pub const Error = error{ TransportFailure, LocalFailure };
@@ -43,6 +45,7 @@ pub const Connection = struct {
     handshake: ?engine.ClientHandshake = null,
     records: engine.RecordBuffer,
     reassembly: [65536]u8,
+    leaf_key_storage: [engine.ClientHandshake.leaf_key_storage_len]u8,
     record_storage: [engine.RecordBuffer.recommended_storage]u8,
     output: [engine.RecordBuffer.min_storage]u8,
     write_offset: u32 = 0,
@@ -79,6 +82,7 @@ pub const Connection = struct {
             .random = .init(entropy[64..96].*),
             .bundle = &trust.bundle,
             .reassembly = &self.reassembly,
+            .leaf_key_storage = &self.leaf_key_storage,
             .hybrid = hybrid_policy,
         };
         defer config.keypairs.secureZero();
@@ -97,9 +101,10 @@ pub const Connection = struct {
     pub fn deinit(self: *Connection) void {
         if (self.handshake) |*handshake| handshake.deinit();
         self.handshake = null;
-        std.crypto.secureZero(u8, &self.reassembly);
-        std.crypto.secureZero(u8, &self.record_storage);
-        std.crypto.secureZero(u8, &self.output);
+        ct.wipeNonZeroPrefix(&self.reassembly);
+        ct.wipeNonZeroPrefix(&self.leaf_key_storage);
+        ct.wipeNonZeroPrefix(&self.record_storage);
+        ct.wipeNonZeroPrefix(&self.output);
         self.* = undefined;
         self.handshake = null;
         self.failure_reason = null;
@@ -155,6 +160,14 @@ pub const Connection = struct {
                     if (self.query_offset == self.query_length) {
                         self.phase = .response;
                         return .request_sent;
+                    }
+                    // RFC 8446 §5.5: rekey before application data reaches the AEAD usage limit.
+                    if (self.handshake.?.txKeyUpdateDue()) {
+                        self.queue(self.handshake.?.sendKeyUpdate(
+                            &self.output,
+                            .update_not_requested,
+                        ) catch |err| return self.failed(err));
+                        return .write;
                     }
                     const end = @min(
                         self.query_offset + engine.frame.max_plaintext_len,

@@ -39,27 +39,26 @@ let
 
   # Every package, by the hash Zig knows it by, as Nix fetches it.
   packages = {
-    "arch-0.0.0-cFqf7AliAQDG20l0ImHJzJLjBU13voPovU3JomuhRJSF" = fetchZigGit {
+    "arch-0.1.0-cFqf7KzRAQCZMfq8ns2cX159U7Nqds3_2Bj3GYlLRgpI" = fetchZigGit {
       name = "arch";
       url = "https://github.com/baskingspot/arch";
-      rev = "343befac11aeac17a91688a997fdc545fdaf9e97";
-      hash = "sha256-nV7xxE1nTFoXhs+ywWfSAmdlIkifTwdDqQefky/jskI=";
+      rev = "40c8879ceba39b437ad6ec6c8a958bd568fb336e";
+      hash = "sha256-EOmUO6iSPzi9pSHY3xBpWAnY2wvRM67YSgLdhKdC3/c=";
     };
     "cli-0.4.0-nGM5m7AQAQCI1x9m-vfTPk0vwfkSxK2Es2NdViVU0wFS" = fetchzip {
       name = "cli";
       url = "https://baskingspot.dev/cli/v0.4.0.tar.gz";
       hash = "sha256-Jeqkjx4W0eLDTiEx/mKn556R0HjJZK/TG9VRuj+63yU=";
     };
-    "crypto-0.0.0-9YYe0uLxegBCyywcRgsHmrugQZCLEStgj0NjQkRiLLof" = fetchZigGit {
+    "crypto-0.1.1-9YYe0vFUdgHx7Cvv-NDjpJjs8o0rJOFJKApnQEyH1DDw" = fetchzip {
       name = "crypto";
-      url = "https://github.com/baskingspot/crypto";
-      rev = "1724beca5db455c450d7254ee4fd448f1d2f9acb";
-      hash = "sha256-TAR7/wH9Pq9ejPzvNKGW8oYA2BWL0VFxMzeWwtwHMZM=";
+      url = "https://baskingspot.dev/crypto/v0.1.1.tar.gz";
+      hash = "sha256-hVK395DNk1eetCT4crkpb3OWYdR9oEy0vD+LToXz6f0=";
     };
-    "stdx-0.9.0-CcWegtThFwARvox8LunoU1ss7b8GUI_gb_ci1qrwTxyJ" = fetchzip {
+    "stdx-0.11.0-CcWegjHbGAAN1ghNnJlXKWPI3Hv_2E1Tk9AUE9uJIuUR" = fetchzip {
       name = "stdx";
-      url = "https://baskingspot.dev/stdx/v0.9.0.tar.gz";
-      hash = "sha256-VczvjKDTPzuxkBRaOZxy/gNRoBXANvet18fiMpefMVQ=";
+      url = "https://baskingspot.dev/stdx/v0.11.0.tar.gz";
+      hash = "sha256-kzJx3iqQ7vEukvgpoTD2Mh3DS5nt4B9ReXWpoceQ4W8=";
     };
     "testingx-0.5.0-ib95-9FWAwAzwy03e-h52udEnWkVzuV-gCFJTp1IQ5rV" = fetchzip {
       name = "testingx";
@@ -71,10 +70,15 @@ let
       url = "https://baskingspot.dev/testingx/v0.6.0.tar.gz";
       hash = "sha256-0X34RSA8DEtTXV9i8eSQURvzaIl0jj4xy/dPPHRY0lo=";
     };
-    "tls-0.9.0-nf2MKDpSNQC7-pcDgLDQNVgtv53KKXv2O271xtO_FAmw" = fetchzip {
+    "testingx-0.7.0-ib95-4v2AwAmagq2tdbOY0n26AVoHg3I8o-B04Dgstum" = fetchzip {
+      name = "testingx";
+      url = "https://baskingspot.dev/testingx/v0.7.0.tar.gz";
+      hash = "sha256-ET8scRnrsuiBWqgRSNXRt2CQP80Afq/D4fMNluHnrrc=";
+    };
+    "tls-0.12.0-nf2MKDuSPQD1si030EMv1B3HM4O9i0svP6gXGxKy5-3S" = fetchzip {
       name = "tls";
-      url = "https://baskingspot.dev/tls/v0.9.0.tar.gz";
-      hash = "sha256-opxpL9XGQ0o6zLM6Fu4GZkugrD6q5oPLJwbuBmp/bRY=";
+      url = "https://baskingspot.dev/tls/v0.12.0.tar.gz";
+      hash = "sha256-HPFF2LJvE9V5/l1+XQ1E2wF8sYrrcue21eq7LqBO63c=";
     };
   };
 

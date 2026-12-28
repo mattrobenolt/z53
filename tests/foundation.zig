@@ -9,9 +9,11 @@ test "TLS client starts with verified policy and caller owned buffers" {
     defer bundle.deinit(testing.allocator);
     var reassembly: [65536]u8 = @splat(0);
     defer std.crypto.secureZero(u8, &reassembly);
+    var leaf_key_storage: [tls.ClientHandshake.leaf_key_storage_len]u8 = @splat(0);
+    defer std.crypto.secureZero(u8, &leaf_key_storage);
     var output: [16645]u8 = @splat(0);
     defer std.crypto.secureZero(u8, &output);
-    var x25519: tls.x25519.KeyPair = .generate();
+    var x25519: tls.x25519.KeyPair = try .generate();
     defer x25519.secureZero();
     var p256: tls.p256.KeyPair = try .generate();
     defer p256.secureZero();
@@ -23,6 +25,7 @@ test "TLS client starts with verified policy and caller owned buffers" {
         .random = .zero,
         .bundle = &bundle,
         .reassembly = &reassembly,
+        .leaf_key_storage = &leaf_key_storage,
         .hybrid = .{
             .supported_groups = &hybrid_groups,
             .initial_key_share = .x25519_mlkem768,

@@ -5,18 +5,18 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .tls = .{
-            .url = "https://baskingspot.dev/tls/v0.9.0.tar.gz",
-            .hash = "tls-0.9.0-nf2MKDpSNQC7-pcDgLDQNVgtv53KKXv2O271xtO_FAmw",
+            .url = "https://baskingspot.dev/tls/v0.12.0.tar.gz",
+            .hash = "tls-0.12.0-nf2MKDuSPQD1si030EMv1B3HM4O9i0svP6gXGxKy5-3S",
         },
         // The same stdx release tls pins, so both resolve to one package.
         .stdx = .{
-            .url = "https://baskingspot.dev/stdx/v0.9.0.tar.gz",
-            .hash = "stdx-0.9.0-CcWegtThFwARvox8LunoU1ss7b8GUI_gb_ci1qrwTxyJ",
+            .url = "https://baskingspot.dev/stdx/v0.11.0.tar.gz",
+            .hash = "stdx-0.11.0-CcWegjHbGAAN1ghNnJlXKWPI3Hv_2E1Tk9AUE9uJIuUR",
         },
         // The runner and benchmark helper never enter the executable's module graph.
         .testingx = .{
-            .url = "https://baskingspot.dev/testingx/v0.6.0.tar.gz",
-            .hash = "testingx-0.6.0-ib95-yaGAwC1_nvSTOk8ktbCgVfBtDAVTCjNKgXRxBeo",
+            .url = "https://baskingspot.dev/testingx/v0.7.0.tar.gz",
+            .hash = "testingx-0.7.0-ib95-4v2AwAmagq2tdbOY0n26AVoHg3I8o-B04Dgstum",
             .lazy = true,
         },
     },

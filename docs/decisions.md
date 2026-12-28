@@ -168,6 +168,7 @@ The change removes the second 64-bit hash implementation from the binary.
 Each bank has a preallocated `std.HashMapUnmanaged(u32, void, IndexContext, 80)` index of slot numbers.
 The context reads fingerprints from the columns without copies of full keys.
 The columns and indexes never resize after initialization.
+LRU links and bank endpoints use `stdx.sentinel.Optional(u32, maxInt(u32))`, so absent links add no tag bytes.
 
 Each occupied slot owns one index key. Removal deletes the key before the slot changes.
 Insertion publishes the fingerprint before index insertion.
@@ -343,9 +344,12 @@ ClientHello start failures retain their exact tls cause after connection state i
 TLS takes precedence over `force_tcp` and client transport. Certificate rejection never permits plaintext fallback to the same member.
 
 TLS output is acknowledged only after complete socket transmission, including Finished and KeyUpdate responses.
-Post-handshake tickets are discarded. KeyUpdate uses the established engine.
+Post-handshake tickets are discarded. KeyUpdate uses the established engine, including responses to fragmented records.
+Before the TX AEAD usage limit, the connection sends `KeyUpdate(update_not_requested)`.
 Session storage remains alive through completion retirement on Linux or `EV_DELETE` on macOS.
 The TLS engine uses fixed caller-owned buffers, and its native crypto backend allocates nothing.
+Leaf key storage holds the verified leaf public key between Certificate and CertificateVerify.
+Teardown wipes each TLS buffer's non-zero prefix with `stdx.ct.wipeNonZeroPrefix`, leaving untouched zero pages unfaulted.
 
 When every member of a zone is down, client queries attempt the sequence in order. CoreDNS 1.14.6 treats a fully down upstream set as a broken health signal and connects anyway. z53 used to answer exhausted SERVFAIL instead. That choice permanently disabled single-upstream zones behind upstreams that never answer the root-NS probe, such as Tailscale MagicDNS with `accept-dns` off (issue #8). An admitted response still restores health, so the first successful exchange recovers the zone. The all-down attempt follows the sequential policy, not CoreDNS's random reselection.
 

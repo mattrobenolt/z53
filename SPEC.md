@@ -146,12 +146,12 @@ Both backends retain these fixed limits:
 - 1024 endpoint entries, at most 64 bytes each
 - One original query of at most 65535 bytes per transaction
 - Two framed buffers of 65537 bytes per session
-- Separate TLS storage per session: 65536 reassembly bytes, 33290 record bytes, and 16645 output bytes
+- Separate TLS storage per session: 65536 reassembly bytes, 2592 leaf key bytes, 33290 record bytes, and 16645 output bytes
 - 1.5 MiB for the system trust scan, including its retained bundle and allocator workspace
 - 16 MiB for forwarding storage, including TLS engines, trust storage, and backend metadata
 - 40 MiB for combined fixed runtime storage, excluding the cache, hosts tables, and configuration
 
-The DNS packet arrays occupy 6291488 bytes. The separate TLS byte arrays occupy 3695072 bytes.
+The DNS packet arrays occupy 6291488 bytes. The separate TLS byte arrays occupy 3778016 bytes.
 Compile-time assertions enforce the complete storage caps.
 The combined cap includes zone metadata and a separate 256 KiB allowance for Linux ring mappings.
 The mapping allowance includes page rounding for the submission, completion, and provided-buffer mappings.
@@ -389,7 +389,9 @@ Connections:
   Only complete socket transmission acknowledges pending TLS output, including Finished and KeyUpdate responses.
   Each ClientHello offers `x25519_mlkem768` and retains the classical X25519 and P-256 shares.
   A peer can select classical key exchange. A selected hybrid exchange never falls back after a provider failure.
-  Post-handshake tickets are discarded. KeyUpdate responses use the established TLS engine.
+  Post-handshake tickets are discarded. KeyUpdate uses the established TLS engine, including
+  fragmented KeyUpdates reassembled across records. Before application data reaches the
+  suite's AEAD usage limit, the client sends KeyUpdate(update_not_requested).
   Distinguishable local crypto and buffer failures return uncached local SERVFAIL.
   ClientHello start failures preserve their exact tls cause.
 - Upstream queries use a fresh random query ID.

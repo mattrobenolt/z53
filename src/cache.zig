@@ -550,7 +550,7 @@ const ResolverTestsCache = struct {
         try fixture.record(5, .answer, 100, 0);
         try fixture.record(6, .authority, 100, 100);
         _ = try fixture.forward(0);
-        const entry = fixture.cache.denial.entries.get(fixture.cache.denial.first.?);
+        const entry = fixture.cache.denial.entries.get(fixture.cache.denial.first.get().?);
         try testing.expectEqual(@as(u32, 30), entry.lifetime_s);
     }
 
@@ -573,7 +573,7 @@ const ResolverTestsCache = struct {
         try wire.rewrite.writeOpt(&fixture.encoder, &edns);
         _ = try fixture.forward(0);
         const bank = &fixture.cache.positive;
-        const stored = bank.entries.items(.bytes)[bank.first.?].?;
+        const stored = bank.entries.items(.bytes)[bank.first.get().?].?;
         try fixture.client.response.parse(stored);
         try testing.expectEqual(null, fixture.client.response.opt);
         try testing.expectEqual(@as(u16, 0), fixture.client.response.header.id);
@@ -958,7 +958,7 @@ const ResolverTestsCachePackets = struct {
         try fixture.client.response.parse(denied.answer.bytes);
         try testing.expectEqual(3, fixture.client.response.header.bits & 15);
         try testing.expectEqual(old.ptr, fixture.cache.positive.entries.items(.bytes)[0].?.ptr);
-        try testing.expectEqual(null, fixture.cache.denial.first);
+        try testing.expectEqual(null, fixture.cache.denial.first.get());
         try testing.expectEqual(.stale, (try fixture.failure(5)).answer.source);
         try testing.expect(!allocator.has_induced_failure);
     }
@@ -988,12 +988,12 @@ const ResolverTestsCachePackets = struct {
         // SERVFAIL has the same class and transfers this key into the empty denial bank.
         try fixture.response(0x8502);
         try testing.expectEqual(.stored, (try fixture.forward(32)).insertion);
-        try testing.expectEqual(null, fixture.cache.positive.first);
+        try testing.expectEqual(null, fixture.cache.positive.first.get());
         try testing.expectEqual(address, fixture.cache.denial.entries.items(.bytes)[0].?.ptr);
         try fixture.response(0x8500);
         try fixture.record(1, .answer, 5, 0);
         try testing.expectEqual(.stored, (try fixture.forward(33)).insertion);
-        try testing.expectEqual(null, fixture.cache.denial.first);
+        try testing.expectEqual(null, fixture.cache.denial.first.get());
         try fixture.client.init("evicted.", 1, 1);
         try fixture.response(0x8500);
         try fixture.record(1, .answer, 5, 0);
@@ -1044,10 +1044,10 @@ const ResolverTestsCachePackets = struct {
             &fixture.cache.denial,
         };
         for (banks) |bank| {
-            try testing.expectEqual(0, bank.first.?);
-            try testing.expectEqual(0, bank.last.?);
-            try testing.expectEqual(null, bank.entries.items(.previous)[0]);
-            try testing.expectEqual(null, bank.entries.items(.next)[0]);
+            try testing.expectEqual(0, bank.first.get().?);
+            try testing.expectEqual(0, bank.last.get().?);
+            try testing.expectEqual(null, bank.entries.items(.previous)[0].get());
+            try testing.expectEqual(null, bank.entries.items(.next)[0].get());
         }
         try fixture.client.init("example.", 1, 1);
         try testing.expectEqual(.stale, (try fixture.failure(5)).answer.source);
@@ -1164,8 +1164,8 @@ const ResolverTestsCacheDname = struct {
         try authority(&fixture);
         const result = try fixture.forward(0);
         try fixture.ttl(&result.answer, 5);
-        try testing.expectEqual(null, fixture.cache.positive.first);
-        try testing.expect(fixture.cache.denial.first != null);
+        try testing.expectEqual(null, fixture.cache.positive.first.get());
+        try testing.expect(fixture.cache.denial.first.get() != null);
         try testing.expectEqual(@as(u16, 2), fixture.client.response.header.counts[1]);
         for (fixture.client.response.records[0..3]) |record| {
             try testing.expectEqual(@as(u32, 5), record.ttl_s);
@@ -1192,8 +1192,8 @@ const ResolverTestsCacheDname = struct {
             try authority(&fixture);
             const result = try fixture.forward(0);
             try fixture.ttl(&result.answer, 60);
-            try testing.expect(fixture.cache.positive.first != null);
-            try testing.expectEqual(null, fixture.cache.denial.first);
+            try testing.expect(fixture.cache.positive.first.get() != null);
+            try testing.expectEqual(null, fixture.cache.denial.first.get());
             const hit = (try fixture.lookup(59)).?;
             try fixture.ttl(&hit, 1);
             try testing.expectEqual(null, try fixture.lookup(60));
