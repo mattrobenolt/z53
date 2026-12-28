@@ -25,7 +25,7 @@ pub fn main(init: std.process.Init) !void {
     if (arguments.next() != null) return error.UnexpectedArgument;
     if (mode == .profile) return scaling.profile(&init);
     if (mode == .layout) return scaling.layout(init.gpa);
-    var suite = testingx.B.init(init.gpa, init.io, .{
+    var suite: testingx.B = .init(init.gpa, init.io, .{
         // A fixed count for smoke keeps CI time bounded; a duration lets each
         // trial case calibrate its own iteration count.
         .benchtime = if (mode == .smoke)

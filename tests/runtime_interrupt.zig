@@ -50,7 +50,7 @@ test "native interrupted completion wait retains ownership" {
     _ = try proctor.ring.timeout(token, &interval, 0, 0);
     var sender: SignalSender = .{ .process = linux.getpid(), .thread = linux.gettid() };
     {
-        const thread = try std.Thread.spawn(.{}, SignalSender.run, .{&sender});
+        const thread: std.Thread = try .spawn(.{}, SignalSender.run, .{&sender});
         defer thread.join();
         defer sender.state.store(.stopped, .release);
         try testing.expectEqual(null, try proctor.next());

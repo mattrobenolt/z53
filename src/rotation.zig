@@ -166,7 +166,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var order: [wire.records_max]u16 = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         var seen_addresses = std.bit_set.Static(9).empty;
         var seen_mail = std.bit_set.Static(9).empty;
         for (0..64) |_| {
@@ -201,7 +201,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var order: [wire.records_max]u16 = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         const initial = random;
         for ([_]rotation.Source{ .rfc6761, .nodata }) |source| {
             rotation.makeOrder(&order, &fixture.query, source, .rotate, random.random());
@@ -228,7 +228,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var workspace: rotation.Workspace = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         const original = fixture.query.header.bits;
         for ([_]rotation.Source{ .forward, .cache, .hosts }) |source| {
             const bytes = try workspace.finish(
@@ -300,7 +300,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var workspace: rotation.Workspace = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         var seen = std.bit_set.Static(9).empty;
         for (0..64) |_| {
             _ = try workspace.finish(
@@ -333,7 +333,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var workspace: rotation.Workspace = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         const bits = fixture.query.header.bits;
         try testing.expectError(error.NoSpace, workspace.finish(
             &fixture.query,
@@ -351,7 +351,7 @@ const ResolverTestsRotation = struct {
         var fixture: test_fixture.Fixture = undefined;
         try init(&fixture);
         var workspace: rotation.Workspace = undefined;
-        var random = std.Random.DefaultPrng.init(42);
+        var random: std.Random.DefaultPrng = .init(42);
         for ([_]u16{ 0x8100, 0x8500, 0x8180, 0x85a0 }) |bits| {
             const stored = rotation.Source.forward.responseBits(bits);
             try testing.expectEqual(bits | 0x80, stored);

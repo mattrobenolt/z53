@@ -207,7 +207,7 @@ pub const Packet = struct {
     /// On error, no fields of target may be consumed. No allocation occurs.
     pub fn parse(target: *Packet, bytes: []const u8) Error!void {
         if (bytes.len > message_bytes_max) return error.MessageTooLarge;
-        const header = try Header.decode(bytes);
+        const header: Header = try .decode(bytes);
         const record_count = @as(u32, header.counts[1]) +
             @as(u32, header.counts[2]) + @as(u32, header.counts[3]);
         const minimum = @as(u32, header.counts[0]) * question_bytes_min +

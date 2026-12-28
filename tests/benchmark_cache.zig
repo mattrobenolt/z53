@@ -291,7 +291,7 @@ fn churnLoop(timer: *testingx.B, fixture: *Fixture, capacity: u32) !void {
 }
 
 pub fn profile(init: *const std.process.Init) !void {
-    var suite = testingx.B.init(init.gpa, init.io, .{
+    var suite: testingx.B = .init(init.gpa, init.io, .{
         .benchtime = .{ .count = 50000 },
         .count = 1,
         .benchmem = true,
