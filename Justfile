@@ -105,5 +105,5 @@ bump-deps:
     zig fetch --save "https://baskingspot.dev/tls/$tls_version.tar.gz"
     zig fetch --save "https://baskingspot.dev/stdx/$stdx_version.tar.gz"
     zig fetch --save "https://baskingspot.dev/testingx/$testingx_version.tar.gz"
-    nix run .#zon2nix -- --nix=nix/zon-deps.nix build.zig.zon
+    nix run .#zon2nix -- --17 --nix=nix/zon-deps.nix build.zig.zon
     nix build .#z53
