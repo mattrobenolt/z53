@@ -17,7 +17,10 @@ let
   # One fixed-output fetcher per manifest-pinned dependency, generated from
   # build.zig.zon by zon2nix. Regenerate with `just bump-deps` and commit the
   # result with the pin change.
-  dependencies = pkgs.callPackage ./zon-deps.nix { };
+  # zon-deps fetches the pinned packages with Zig 0.16. Use the baskingspot
+  # Zig 0.16 binary: nixpkgs' zig_0_16 no longer substitutes on aarch64-darwin
+  # and its source build fails there (clang pointer-type errors).
+  dependencies = pkgs.callPackage ./zon-deps.nix { zig_0_16 = pkgs.zig-bin."0.16.0".zig; };
   package = pkgs.stdenv.mkDerivation {
     pname = "z53";
     version = "0.0.0";
